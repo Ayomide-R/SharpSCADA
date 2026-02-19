@@ -1,0 +1,71 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+
+<PageTitle>SharpSCADA Dashboard</PageTitle>
+
+<h1>Real-time SCADA Dashboard</h1>
+
+<p>Status: <strong>@_hubConnection?.State</strong></p>
+
+@if (_messages.Count == 0)
+{
+    <p><em>Waiting for data...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tag Name</th>
+                <th>Value</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var msg in _messages)
+            {
+                <tr>
+                    <td>@msg.Tag</td>
+                    <td>@msg.Value</td>
+                    <td>@msg.Timestamp</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private HubConnection? _hubConnection;
+    private List<TagData> _messages = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _hubConnection = new HubConnectionBuilder()
+            .WithUrl("https://localhost:7043/scadaHub")
+            .Build();
+
+        _hubConnection.On<string, TagData>("TagUpdated", (tag, data) =>
+        {
+            var existing = _messages.FirstOrDefault(m => m.Tag == tag);
+            if (existing != null)
+            {
+                existing.Value = data.Value;
+                existing.Timestamp = data.Timestamp;
+            }
+            else
+            {
+                _messages.Add(data);
+            }
+            InvokeAsync(StateHasChanged);
+        });
+
+        await _hubConnection.StartAsync();
+    }
+
+    public class TagData
+    {
+        public string Tag { get; set; } = "";
+        public object Value { get; set; } = new();
+        public DateTime Timestamp { get; set; }
+    }
+}

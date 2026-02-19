@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OPCDriver</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SharpSCADA.Core\SharpSCADA.Core.csproj" />
+    <ProjectReference Include="..\SharpSCADA.Drivers.OPC.Lib\SharpSCADA.Drivers.OPC.Lib.csproj" />
+  </ItemGroup>
+
+</Project>

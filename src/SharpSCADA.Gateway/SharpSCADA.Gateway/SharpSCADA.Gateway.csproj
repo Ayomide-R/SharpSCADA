@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\SharpSCADA.Drivers.Modbus\SharpSCADA.Drivers.Modbus.csproj" />
+    <ProjectReference Include="..\..\SharpSCADA.Drivers.OPC\SharpSCADA.Drivers.OPC.csproj" />
+  </ItemGroup>
+
+</Project>

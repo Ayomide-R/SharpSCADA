@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SharpSCADA.ConsoleTest/SharpSCADA.ConsoleTest.csproj" />
+    <Project Path="src/SharpSCADA.Core/SharpSCADA.Core.csproj" />
+    <Project Path="src/SharpSCADA.Drivers.Modbus/SharpSCADA.Drivers.Modbus.csproj" />
+    <Project Path="src/SharpSCADA.Drivers.OPC.Lib/SharpSCADA.Drivers.OPC.Lib.csproj" />
+    <Project Path="src/SharpSCADA.Drivers.OPC/SharpSCADA.Drivers.OPC.csproj" />
+  </Folder>
+  <Folder Name="/src/SharpSCADA.Web/">
+    <Project Path="src/SharpSCADA.Web/SharpSCADA.Web/SharpSCADA.Web.csproj" />
+  </Folder>
+</Solution>
